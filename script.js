@@ -1,4 +1,3 @@
-// Highlight active menu link on scroll
 const sections = document.querySelectorAll(".section");
 const navLinks = document.querySelectorAll("header nav a");
 
@@ -12,7 +11,7 @@ document.querySelectorAll("header nav a").forEach((link) => {
     const target = document.getElementById(targetId);
     if (!target) return;
 
-    const offset = 2; // ระยะเผื่อหัวเว็บ
+    const offset = 2;
     window.scrollTo({
       top: target.offsetTop - offset,
       behavior: "smooth",
@@ -24,7 +23,7 @@ window.addEventListener("scroll", () => {
   let current = "";
 
   sections.forEach((section) => {
-    const sectionTop = section.offsetTop - 100; // ปรับให้ตรง header
+    const sectionTop = section.offsetTop - 100;
     if (pageYOffset >= sectionTop) {
       current = section.getAttribute("id");
     }
@@ -42,7 +41,7 @@ window.addEventListener("scroll", () => {
       e.preventDefault();
       const targetId = this.getAttribute("href").substring(1);
       const target = document.getElementById(targetId);
-      const offset = 2; // ระยะห่างจาก header
+      const offset = 2;
 
       window.scrollTo({
         top: target.offsetTop - offset,
@@ -50,7 +49,6 @@ window.addEventListener("scroll", () => {
       });
     });
   });
-  // members
 });
 
 const memberGrid = document.getElementById("memberGrid");
@@ -79,3 +77,20 @@ MEMBERS.forEach((m) => {
   memberGrid.appendChild(card);
 });
 
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("navMenu");
+
+hamburger.addEventListener("click", (e) => {
+  navMenu.classList.toggle("active");
+  e.stopPropagation();
+});
+
+document.addEventListener("click", (e) => {
+  if (
+    navMenu.classList.contains("active") &&
+    !navMenu.contains(e.target) &&
+    e.target !== hamburger
+  ) {
+    navMenu.classList.remove("active");
+  }
+});
