@@ -46,7 +46,7 @@ const MEMBERS = [
     fullName: "นางสาวสาริศา คชกฤษ",
     major: "DCM",
     section: "5",
-    img: "https://api.dicebear.com/7.x/adventurer/png?size=256&seed=Sarisa-Kochakrit",
+    img: "https://res.cloudinary.com/dc1c1x5du/image/upload/v1760881634/sarisa_zztc9s.png",
   },
   {
     studentId: "6818102074",
